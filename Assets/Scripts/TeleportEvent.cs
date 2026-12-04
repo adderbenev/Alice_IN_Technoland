@@ -10,6 +10,12 @@ public class TeleportEvent : MonoBehaviour
     [Header("Player")]
     [SerializeField] private string playerTag = "Player";
 
+    [Header("Duck Event")]
+    [SerializeField] private GameObject duckUFO;
+    private SaucerEngine saucerEngine;
+    [SerializeField] private GameObject VRCamera;
+    [SerializeField] private GameObject OVRRig;
+
     private bool hasTriggered = false;
 
     private void OnTriggerEnter(Collider other)
@@ -25,6 +31,14 @@ public class TeleportEvent : MonoBehaviour
             if (anim != null)
             {
                 anim.SetTrigger(arrivalTrigger);
+            }
+
+            else if (duckUFO != null && VRCamera != null && OVRRig != null) // duck event
+            {
+                saucerEngine = duckUFO.GetComponent<SaucerEngine>();
+                saucerEngine.enabled = true;
+                duckUFO.transform.parent = VRCamera.transform;
+                OVRRig.SetActive(false);
             }
         }
     }
