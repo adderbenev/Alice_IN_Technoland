@@ -25,7 +25,6 @@ public class TeleportEvent : MonoBehaviour
 
         if (other.CompareTag(playerTag))
         {
-            Debug.Log("player detected");
             hasTriggered = true;
 
             if (anim != null)
